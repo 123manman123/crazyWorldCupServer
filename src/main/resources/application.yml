@@ -1,0 +1,41 @@
+server:
+  port: 6545
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: crazy-world-cup-server
+  profiles:
+    active: dev
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.crazyworldcup.server.domain
+  configuration:
+    map-underscore-to-camel-case: true
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.crazyworldcup.server.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    com.crazyworldcup.server: info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  auth:
+    token-prefix: "crazy-world-cup:token:"
+    expire-seconds: 604800
